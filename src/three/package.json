@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"esbuild scene.js --bundle --format=iife --minify --outfile=../assets/instalatie.js"},"dependencies":{"three":"0.180.0"},"devDependencies":{"esbuild":"0.28.2"}}

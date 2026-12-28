@@ -1,0 +1,137 @@
+{
+  "name": "Elinstal",
+  "domain": null,
+  "lang": "ro",
+  "style": "arc",
+  "font": null,
+  "localFont": "Outfit",
+  "pages": {
+    "consultanta_de_specialitate.html": {
+      "group": "Servicii",
+      "label": "Consultanță de specialitate",
+      "title": "Consultanță de specialitate | Elinstal Călărași",
+      "description": "Calcul de necesar de caldura si de apa calda menajera\nAlegerea sistemului optim cerintelor beneficiarului, conditiile impuse de legislatia in vigoare…"
+    },
+    "ofertare_si_comercializare_.html": {
+      "group": "Servicii",
+      "label": "Ofertare și comercializare",
+      "title": "Ofertare și comercializare | Elinstal Călărași",
+      "description": "Toate produsele oferite de noi sunt omologate si atestate de institutiile specializate si recunoscute pe plan extern ( ISO 9001, ISO 9002, TUV,…"
+    },
+    "montare_instalare.html": {
+      "group": "Servicii",
+      "label": "Montaj și instalare",
+      "title": "Montaj și instalare | Elinstal Călărași",
+      "description": "Pentru realizarea unor instalatii cu o functionare ireprosabila si cu durata mare de viata folosim materiale si tehnologii moderne de…"
+    },
+    "punere_in_functiune.html": {
+      "group": "Servicii",
+      "label": "Punere în funcțiune",
+      "title": "Punere în funcțiune | Elinstal Călărași",
+      "description": "Atat pentru respectarea conditiilor impuse de producatori in vederea acordarii garantiei echipamentelor, cat si pentru respectarea legislatiei in…"
+    },
+    "service_si_reparatii.html": {
+      "group": "Servicii",
+      "label": "Service și reparații",
+      "title": "Service și reparații | Elinstal Călărași",
+      "description": "Colaborarea cu firma noastra nu inceteaza odata cu vanzarea produselor sau cu incheierea procesului verbal de receptie a lucrarii.\nIntretinerea si…"
+    },
+    "verificari_tehnice_autorizarea_functionarii.html": {
+      "group": "Servicii",
+      "label": "Verificări tehnice și autorizarea funcționării",
+      "title": "Verificări tehnice și autorizarea funcționării | Elinstal Călărași",
+      "description": "Conform legislatiei in domeniu centralele termice trebuie sa aiba autorizarea functionarii la prima punere in functiune, si din doi in doi ani…"
+    },
+    "centrale_termice_pe_gaz.html": {
+      "group": "Produse",
+      "label": "Centrale termice pe gaz",
+      "title": "Centrale termice pe gaz | Elinstal Călărași",
+      "description": "Bosch Gaz 3000 W este o centrala combi de 24 kW: asigura, în acelasi aparat, încalzirea eficienta a locuintei si apa calda pentru consumul casnic.…"
+    },
+    "centrale_termice_cu_condensare.html": {
+      "group": "Produse",
+      "label": "Centrale cu condensare",
+      "title": "Centrale cu condensare | Elinstal Călărași",
+      "description": "Bosch Condens 3000 W , functionând pe gaz metan, este o centrala termica murala cu condensare, cu tiraj fortat , model combi : asigura atât…"
+    },
+    "cazane__combustibil_solid.html": {
+      "group": "Produse",
+      "label": "Cazane pe combustibil solid",
+      "title": "Cazane pe combustibil solid | Elinstal Călărași",
+      "description": "Bosch Solid 5000 W\nDisponibil in varianta 25 Kw , 33 Kw si 36 Kw, asigura un confort placut, fiind în acelasi timp prietenos cu mediul înconjurator -…"
+    },
+    "solutii_integrate.html": {
+      "group": "Produse",
+      "label": "Soluții integrate",
+      "title": "Soluții integrate | Elinstal Călărași",
+      "description": "HERCULES Solar 200 Condensing este o centrala de sol cu condensare cu boiler din inox de 200 litri încorporat, având puterea utila nominala de 23,6…"
+    },
+    "pompe_de_caldura.html": {
+      "group": "Produse",
+      "label": "Pompe de căldură",
+      "title": "Pompe de căldură | Elinstal Călărași",
+      "description": "Pompele de caldura transforma energia din sol si din pânza freatica în energie termica. Este necesara o cantitate de aproximativ 25% energie…"
+    },
+    "panouri_solare.html": {
+      "group": "Produse",
+      "label": "Panouri solare",
+      "title": "Panouri solare | Elinstal Călărași",
+      "description": "Doriti sa reduceti simtitor costurile pentru energia termica si sa contribuiti la protejarea mediului fara a renunta la confortul din locuinta…"
+    },
+    "incalzire_prin_pardoseala.html": {
+      "group": "Produse",
+      "label": "Încălzire prin pardoseală",
+      "title": "Încălzire prin pardoseală | Elinstal Călărași",
+      "description": "Tot mai multe persoane descopera confortul unei podele incalzite. Sistemul de incalzire al pardoselii poate fi instalat in aproape orice tip de podea…"
+    },
+    "radiatoare.html": {
+      "group": "Produse",
+      "label": "Radiatoare",
+      "title": "Radiatoare | Elinstal Călărași",
+      "description": "Radiatoare oferite de Elinstal în Călărași. Contactează echipa pentru detalii și ofertă."
+    },
+    "accesorii_centrale_termice.html": {
+      "group": "Produse",
+      "label": "Accesorii pentru centrale",
+      "title": "Accesorii pentru centrale | Elinstal Călărași",
+      "description": "Vase de expansiune\nManometre si termomanometre\nFiltru Y\nFiltru cu cartus\nFiltru magnetic\nFiltru stabilizator gaz\nIn lucru"
+    },
+    "automatizari.html": {
+      "group": "Produse",
+      "label": "Automatizări",
+      "title": "Automatizări | Elinstal Călărași",
+      "description": "Automatizări oferite de Elinstal în Călărași. Contactează echipa pentru detalii și ofertă."
+    },
+    "tevi_si_fitinguri.html": {
+      "group": "Produse",
+      "label": "Țevi și fitinguri",
+      "title": "Țevi și fitinguri | Elinstal Călărași",
+      "description": "Țevi și fitinguri oferite de Elinstal în Călărași. Contactează echipa pentru detalii și ofertă."
+    },
+    "certificari.html": {
+      "group": "Elinstal",
+      "label": "Certificări",
+      "title": "Certificări | Elinstal Călărași",
+      "description": "Documentele de certificare ale societății Elinstal din Călărași."
+    },
+    "contact.html": {
+      "group": "Elinstal",
+      "label": "Contact",
+      "title": "Contact | Elinstal Călărași",
+      "description": "Sună la 0726 344 229 sau scrie la office@elinstal.ro. Ne găsești pe strada Grivița nr. 253 în Călărași."
+    },
+    "index.html": {
+      "group": "Elinstal",
+      "label": "Acasă",
+      "title": "Elinstal Călărași | Instalații termice, sanitare și climatizare",
+      "description": "Consultanță, echipamente, montaj, punere în funcțiune și service pentru instalații termice, sanitare și de climatizare în Călărași."
+    },
+    "utile.html": {
+      "group": "Elinstal",
+      "label": "Utile",
+      "title": "Utile | Elinstal Călărași",
+      "description": "In lucru"
+    }
+  },
+  "image": "centrala.webp"
+}
