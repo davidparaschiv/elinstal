@@ -4,7 +4,6 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 const host=document.querySelector('.plant')
 const canvas=host.querySelector('canvas')
-const mobile=matchMedia('(pointer: coarse), (max-width: 680px)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
 if(context) init()
@@ -168,7 +167,7 @@ for(let i=-11;i<12;i++){
 for(const x of [-2.46,2.46])cyl(rad,chrome,x,.42,0,.222,.33,false,6)
 const assemblyEnd=2.6
 const clock=()=>performance.now()/1000
-let start=clock(),last=-1,frame,inView=true,mx=0,my=0
+let start=clock(),last=-1,frame,inView=true
 function draw(){
  const t=reduced.matches?4:clock()-start
  if(t-last>1/32||reduced.matches||last<0){
@@ -179,15 +178,9 @@ function draw(){
   if(t>2.2)wheel.rotation.z=1.6*running+.28*Math.sin(t*1.17)
   display.visible=t>1.82
   const elapsed=Math.max(0,t-assemblyEnd)
-  const blend=T.MathUtils.smoothstep(elapsed,0,.4)
-  if(mobile.matches){
-   // Desktop's full yaw range, one second from side to side.
-   root.rotation.y=-.29+.15*Math.cos(pi*elapsed)
-   root.rotation.x=.105
-  }else{
-   root.rotation.y=-.29+blend*(.085*Math.sin(elapsed*.65)+mx*.13)
-   root.rotation.x=.105+blend*(.045*Math.cos(elapsed*.8)-my*.09)
-  }
+  // One second between extremes on every screen, after assembly.
+  root.rotation.y=-.29+.15*Math.cos(pi*elapsed)
+  root.rotation.x=.105
   renderer.render(scene,camera)
   host.classList.add('ready')
  }
@@ -201,14 +194,8 @@ function resize(){
 new ResizeObserver(resize).observe(host)
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;resume()}).observe(host)
 document.addEventListener('visibilitychange',resume)
-window.addEventListener('pageshow',e=>{if(e.persisted){start=clock();mx=my=0;resume()}})
-reduced.addEventListener('change',()=>{mx=my=0;resume()})
-host.addEventListener('pointermove',e=>{
- if(clock()-start<assemblyEnd||mobile.matches||reduced.matches||e.pointerType!=='mouse')return
- const b=host.getBoundingClientRect()
- mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5
-})
-host.addEventListener('pointerleave',()=>{mx=my=0})
+window.addEventListener('pageshow',e=>{if(e.persisted){start=clock();resume()}})
+reduced.addEventListener('change',resume)
 canvas.addEventListener('webglcontextlost',()=>{cancelAnimationFrame(frame);host.classList.remove('ready')})
 resize()
 }
