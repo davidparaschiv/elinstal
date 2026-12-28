@@ -4,6 +4,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js'
 
 const host=document.querySelector('.plant')
 const canvas=host.querySelector('canvas')
+const mobile=matchMedia('(pointer: coarse), (max-width: 680px)')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'low-power'})
 if(context) init()
@@ -176,8 +177,14 @@ function draw(){
   needle.rotation.z=3.78-running*(2.25+.18*Math.sin(t*1.5))
   if(t>2.2)wheel.rotation.z=1.6*running+.28*Math.sin(t*1.17)
   display.visible=t>1.82
-  root.rotation.y=-.29+.085*Math.sin(t*.65)+mx*.13
-  root.rotation.x=.105+.045*Math.cos(t*.8)-my*.09
+  if(mobile.matches){
+   // A gentle four-second cycle with two seconds between extremes.
+   root.rotation.y=-.29+.1*Math.cos(pi*t/2)
+   root.rotation.x=.105
+  }else{
+   root.rotation.y=-.29+.085*Math.sin(t*.65)+mx*.13
+   root.rotation.x=.105+.045*Math.cos(t*.8)-my*.09
+  }
   renderer.render(scene,camera)
   host.classList.add('ready')
  }
@@ -194,7 +201,7 @@ document.addEventListener('visibilitychange',resume)
 window.addEventListener('pageshow',e=>{if(e.persisted){start=clock();resume()}})
 reduced.addEventListener('change',()=>{mx=my=0;resume()})
 host.addEventListener('pointermove',e=>{
- if(reduced.matches||e.pointerType!=='mouse')return
+ if(mobile.matches||reduced.matches||e.pointerType!=='mouse')return
  const b=host.getBoundingClientRect()
  mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5
 })
