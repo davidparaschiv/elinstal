@@ -166,24 +166,27 @@ for(let i=-11;i<12;i++){
  install(fin,1.18+.021*(i+11),0,-1,0,0,.55)
 }
 for(const x of [-2.46,2.46])cyl(rad,chrome,x,.42,0,.222,.33,false,6)
+const assemblyEnd=2.6
 const clock=()=>performance.now()/1000
 let start=clock(),last=-1,frame,inView=true,mx=0,my=0
 function draw(){
  const t=reduced.matches?4:clock()-start
  if(t-last>1/32||reduced.matches||last<0){
-  if(last<2.6||t<2.6)motions.forEach(f=>f(t))
+  if(last<assemblyEnd||t<assemblyEnd)motions.forEach(f=>f(t))
   last=t
-  const running=T.MathUtils.smoothstep(t,1.65,2.6)
+  const running=T.MathUtils.smoothstep(t,1.65,assemblyEnd)
   needle.rotation.z=3.78-running*(2.25+.18*Math.sin(t*1.5))
   if(t>2.2)wheel.rotation.z=1.6*running+.28*Math.sin(t*1.17)
   display.visible=t>1.82
+  const elapsed=Math.max(0,t-assemblyEnd)
+  const blend=T.MathUtils.smoothstep(elapsed,0,.4)
   if(mobile.matches){
-   // A gentle four-second cycle with two seconds between extremes.
-   root.rotation.y=-.29+.1*Math.cos(pi*t/2)
+   // Desktop's full yaw range, one second from side to side.
+   root.rotation.y=-.29+.15*Math.cos(pi*elapsed)
    root.rotation.x=.105
   }else{
-   root.rotation.y=-.29+.085*Math.sin(t*.65)+mx*.13
-   root.rotation.x=.105+.045*Math.cos(t*.8)-my*.09
+   root.rotation.y=-.29+blend*(.085*Math.sin(elapsed*.65)+mx*.13)
+   root.rotation.x=.105+blend*(.045*Math.cos(elapsed*.8)-my*.09)
   }
   renderer.render(scene,camera)
   host.classList.add('ready')
@@ -198,10 +201,10 @@ function resize(){
 new ResizeObserver(resize).observe(host)
 new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;resume()}).observe(host)
 document.addEventListener('visibilitychange',resume)
-window.addEventListener('pageshow',e=>{if(e.persisted){start=clock();resume()}})
+window.addEventListener('pageshow',e=>{if(e.persisted){start=clock();mx=my=0;resume()}})
 reduced.addEventListener('change',()=>{mx=my=0;resume()})
 host.addEventListener('pointermove',e=>{
- if(mobile.matches||reduced.matches||e.pointerType!=='mouse')return
+ if(clock()-start<assemblyEnd||mobile.matches||reduced.matches||e.pointerType!=='mouse')return
  const b=host.getBoundingClientRect()
  mx=(e.clientX-b.left)/b.width-.5;my=(e.clientY-b.top)/b.height-.5
 })
