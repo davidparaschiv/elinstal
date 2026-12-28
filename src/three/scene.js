@@ -168,6 +168,9 @@ for(const x of [-2.46,2.46])cyl(rad,chrome,x,.42,0,.222,.33,false,6)
 const assemblyEnd=2.6
 const clock=()=>performance.now()/1000
 let start=clock(),last=-1,frame,inView=true
+// Match the visible travel on a 390px phone while retaining the same period.
+const referenceWidth=390*.88*1.19
+let swing=.15
 function draw(){
  const t=reduced.matches?4:clock()-start
  if(t-last>1/32||reduced.matches||last<0){
@@ -179,7 +182,7 @@ function draw(){
   display.visible=t>1.82
   const elapsed=Math.max(0,t-assemblyEnd)
   // One second between extremes on every screen, after assembly.
-  root.rotation.y=-.29+.15*Math.cos(pi*elapsed)
+  root.rotation.y=-.29+swing*Math.cos(pi*elapsed)
   root.rotation.x=.105
   renderer.render(scene,camera)
   host.classList.add('ready')
@@ -188,6 +191,7 @@ function draw(){
 }
 function resume(){cancelAnimationFrame(frame);last=-1;if(inView&&!document.hidden)draw()}
 function resize(){
+ swing=.15*Math.min(1,referenceWidth/host.getBoundingClientRect().width)
  const s=Math.min(1550,Math.ceil(host.clientWidth*Math.min(devicePixelRatio,1.7)))
  renderer.setSize(s,s,false);resume()
 }
